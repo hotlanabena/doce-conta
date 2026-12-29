@@ -1,0 +1,173 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doce Conta</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<meta name="description" content="Página de vendas do Doce Conta, kit de planilha de precificação e guia para quem vende doces por encomenda. Mostra um exemplo de cálculo, o conteúdo, o preço, a garantia e perguntas frequentes.">
+<meta name="claude:search" content="Página de vendas do Doce Conta, kit de planilha de precificação e guia para quem vende doces por encomenda. Mostra um exemplo de cálculo, o conteúdo, o preço, a garantia e perguntas frequentes.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#FFF6EC;--ink:#3B2321;--pink:#B52D51;--btn-ink:#fff;--card:#fff;--line:#e5d2c2;--gold:#F2B441}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a1918;--ink:#FFF0E2;--pink:#ff8ba8;--btn-ink:#2a1918;--card:#382321;--line:#5a3d39}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a1918;--ink:#FFF0E2;--pink:#ff8ba8;--btn-ink:#2a1918;--card:#382321;--line:#5a3d39}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--ink);font:18px/1.6 Lato,Arial,sans-serif}
+main{max-width:640px;margin:auto;padding:32px 20px 64px}
+h1,h2{font-family:Poppins,Arial,sans-serif;line-height:1.15}h1{font-size:clamp(2.1rem,8vw,3.2rem);margin:.3em 0}h2{margin-top:2.4em;font-size:1.6rem}
+.btn{display:block;text-align:center;background:var(--pink);color:var(--btn-ink);text-decoration:none;font:700 1.05rem Poppins,Arial,sans-serif;padding:18px;border-radius:12px;margin:24px 0 10px;border:0;cursor:pointer;width:100%}
+.btn-sec{display:block;text-align:center;background:transparent;color:var(--ink);border:1.5px dashed var(--line);border-radius:12px;padding:13px 16px;font:700 .95rem Lato,Arial,sans-serif;cursor:pointer;width:100%;margin:0 0 24px}
+.btn:focus-visible,.btn-sec:focus-visible,summary:focus-visible,.funnel-close:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ticket{background:var(--card);border-top:6px dashed var(--pink);padding:6px 20px 16px;margin:28px 0;box-shadow:0 8px 0 var(--line)}
+dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line);padding:7px 0}dd{margin:0;font-weight:700;white-space:nowrap}
+.total{background:var(--gold);color:#3B2321;padding:12px;display:flex;justify-content:space-between;font-weight:700}
+ul,ul ul{list-style-type:disc;padding-left:1.4em}
+ul ul{margin-top:6px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}
+a{color:var(--pink)}footer{font-size:.9rem;margin-top:48px}
+.funnel-backdrop{position:fixed;inset:0;background:rgba(20,10,10,.68);display:none;align-items:center;justify-content:center;padding:18px;z-index:999}
+.funnel-backdrop.open{display:flex}
+.funnel-box{position:relative;width:100%;max-width:460px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-top:6px solid var(--pink);border-radius:16px;padding:26px 22px 22px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.funnel-close{position:absolute;top:10px;right:12px;background:transparent;border:0;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;padding:4px 8px}
+.funnel-tag{display:inline-block;background:var(--gold);color:#3B2321;font:700 .78rem Poppins,Arial,sans-serif;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.funnel-box h3{margin:0 0 8px;font:700 1.35rem Poppins,Arial,sans-serif;line-height:1.2}
+.funnel-box p{margin:0 0 14px;font-size:.98rem}
+.funnel-box .btn{margin:10px 0}
+.funnel-decline{display:block;width:100%;background:transparent;border:0;color:var(--pink);text-decoration:underline;font:700 .92rem Lato,Arial,sans-serif;cursor:pointer;padding:8px 4px;margin-top:6px}
+</style></head><body><main>
+<p>Para quem vende doces por encomenda</p>
+<h1>Descubra quanto cobrar em cada encomenda, sem chute ou intuição</h1>
+<p>App, planilha e guia para colocar ingredientes, embalagem, seu tempo e suas contas no preço.</p>
+<a class="btn" href="https://pay.cakto.com.br/o63brws_1577901">Quero o Doce Conta completo por R$ 37</a>
+<button type="button" class="btn-sec" data-open-step="step37">Ver oferta completa (R$ 37) e opções</button>
+
+<div class="ticket"><p><b>Exemplo: 25 brigadeiros</b></p><dl><div><dt>Ingredientes e forminhas</dt><dd>R$ 15,08</dd></div><div><dt>Seu trabalho (1 hora)</dt><dd>R$ 20,00</dd></div><div><dt>Contas do negócio</dt><dd>R$ 3,50</dd></div><div><dt>Lucro e taxa</dt><dd>R$ 12,18</dd></div></dl><p class="total"><span>Cada brigadeiro</span><span>R$ 2,03</span></p><small>Valores de exemplo (total de R$ 50,76). O seu preço depende dos seus custos.</small></div>
+
+<h2>A cliente pergunta “quanto fica?” e você trava</h2><p>Aí você olha o preço de outra pessoa, arredonda para baixo e torce para dar certo. No fim, pode passar a tarde na cozinha e quase não sobrar nada.</p>
+<h2>Imagine responder com calma</h2><p>Você abre a planilha, escolhe a receita, coloca a quantidade e já tem o valor e a mensagem para enviar.</p>
+<h2>Diferente de multiplicar por três</h2><p>A regra do “vezes três” não olha o seu tempo. Aqui o preço é montado com os seus números: ingredientes, embalagem, horas, contas, lucro e taxa.</p>
+
+<h2>O que você ganha</h2><ul><li>Preço por unidade e por receita</li><li>Seu tempo dentro da conta</li><li>Mensagem automática pelo WhatsApp do orçamento com sinal e entrega</li><li>Controle do que falta receber</li></ul>
+
+<h2>O que você recebe</h2>
+<ul class="lista-alinhada">
+  <li>App Doce Conta <em>(apenas no plano de R$ 37)</em></li>
+  <li>Guia Comece Aqui</li>
+  <li>Planilha Doce Conta, com 10 fichas de receita</li>
+  <li>Guia Doce Conta, com o passo a passo da conta</li>
+  <li>Bônus: checklist e ficha de encomenda para imprimir</li>
+  <li>Bônus: tabela de medidas e rendimento</li>
+</ul>
+
+<h2>Como funciona</h2><ol><li>Coloque seus custos e quanto quer ganhar.</li><li>Monte a receita.</li><li>Copie o orçamento e envie.</li></ol>
+
+<h2>Tudo por R$ 37</h2><dl><div><dt>Planilha</dt><dd>R$ 37</dd></div><div><dt>Guia</dt><dd>R$ 27</dd></div><div><dt>Mensagens</dt><dd>R$ 17</dd></div><div><dt>Checklist e ficha</dt><dd>R$ 12</dd></div><div><dt>Tabela de medidas</dt><dd>R$ 10</dd></div><div><dt>Valor de referência somado</dt><dd>R$ 103</dd></div></dl><p><b>Hoje por R$ 37 (com app), pagamento único.</b></p>
+<a class="btn" href="https://pay.cakto.com.br/o63brws_1577901">Quero o Doce Conta completo por R$ 37</a>
+<button type="button" class="btn-sec" data-open-step="step27">Prefere sem o app? Ver versão por R$ 27</button>
+
+<h2>Garantia de 7 dias</h2><p>Se não servir para você, peça o reembolso em até 7 dias.</p>
+<h2>É para você se</h2><p>Você vende brigadeiros, bolos, docinhos ou sobremesas por encomenda.</p>
+<h2>Não é para você se</h2><p>Você procura curso de receitas, aplicativo pronto ou promessa de faturamento.</p>
+
+<h2>Perguntas frequentes</h2><details><summary>Como recebo?</summary><p>O acesso é digital, na área de membros. Depois que o pagamento é confirmado, as instruções chegam no e-mail da compra.</p></details><details><summary>Como posso pagar?</summary><p>Com Pix ou cartão de crédito.</p></details><details><summary>Tem mensalidade?</summary><p>Não. É um pagamento único (pagamento único conforme a versão escolhida).</p></details><details><summary>Funciona no celular?</summary><p>Os PDFs, sim. A planilha abre no Google Planilhas ou no Excel, mas preencher é mais confortável no computador.</p></details><details><summary>Preciso entender de planilha?</summary><p>Não. Você preenche os campos amarelos e ela faz as contas.</p></details><details><summary>A planilha já vem com os preços?</summary><p>Vem com exemplos. Você troca pelos valores das suas compras.</p></details><details><summary>Vou vender mais com isso?</summary><p>Não dá para garantir. O kit ajuda você a calcular e apresentar o preço.</p></details><details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias para pedir o reembolso se o material não servir para você.</p></details>
+
+<h2>Pare de chutar o preço</h2>
+<a class="btn" href="https://pay.cakto.com.br/o63brws_1577901">Comprar completo por R$ 37</a>
+<button type="button" class="btn-sec" data-open-step="step27">Levar só a versão básica (R$ 27)</button>
+
+<footer>Produtora: Lana Rodrigues<br>Suporte: <a href="mailto:hotlanabena@gmail.com">hotlanabena@gmail.com</a><br>WhatsApp: <a href="https://wa.me/5561998546449">(61) 99854-6449</a></footer>
+</main>
+
+<!-- Janela 1: R$ 37 (Completa) -->
+<div class="funnel-backdrop" id="modal37" role="dialog" aria-modal="true" aria-labelledby="title37" hidden>
+  <div class="funnel-box">
+    <button type="button" class="funnel-close" data-close-modal aria-label="Fechar janela">&times;</button>
+    <span class="funnel-tag">PACOTE COMPLETO</span>
+    <h3 id="title37">Doce Conta completo por R$ 37</h3>
+    <p>Inclui o App Doce Conta, guias, planilha com 10 receitas e os dois bônus.</p>
+    <a class="btn" href="https://pay.cakto.com.br/o63brws_1577901">Quero o completo por R$ 37</a>
+    <button type="button" class="funnel-decline" id="decline37">Não quero o app — ver opção por R$ 27</button>
+  </div>
+</div>
+
+<!-- Janela 2: R$ 27 (Básica — sem mencionar R$ 24,99) -->
+<div class="funnel-backdrop" id="modal27" role="dialog" aria-modal="true" aria-labelledby="title27" hidden>
+  <div class="funnel-box">
+    <button type="button" class="funnel-close" data-close-modal aria-label="Fechar janela">&times;</button>
+    <span class="funnel-tag">VERSÃO BÁSICA</span>
+    <h3 id="title27">Doce Conta sem o app por R$ 27</h3>
+    <p>Mantém guias, planilha com 10 receitas e os dois bônus. Só sai o app.</p>
+    <a class="btn" href="https://pay.cakto.com.br/p6udhjm">Continuar por R$ 27</a>
+    <button type="button" class="funnel-decline" id="decline27">Não quero, fechar</button>
+  </div>
+</div>
+
+<!-- Janela 3: R$ 24,99 (Última chance — só aparece após recusar R$ 27) -->
+<div class="funnel-backdrop" id="modal2499" role="dialog" aria-modal="true" aria-labelledby="title2499" hidden>
+  <div class="funnel-box">
+    <button type="button" class="funnel-close" data-close-modal aria-label="Fechar janela">&times;</button>
+    <span class="funnel-tag">ÚLTIMA CHANCE</span>
+    <h3 id="title2499">Condição final: versão básica por R$ 24,99</h3>
+    <p>Mesmo pacote sem o app (guias, planilha com 10 receitas e bônus) para você fechar agora.</p>
+    <a class="btn" href="https://pay.cakto.com.br/po7ozv8">Garantir por R$ 24,99</a>
+    <button type="button" class="funnel-decline" data-close-modal>Não quero, sair</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const modals = {
+    step37: document.getElementById('modal37'),
+    step27: document.getElementById('modal27'),
+    step2499: document.getElementById('modal2499')
+  };
+  let activeModal = null;
+
+  function hideAllImmediate(){
+    Object.values(modals).forEach(m => {
+      m.classList.remove('open');
+      m.hidden = true;
+    });
+    activeModal = null;
+  }
+
+  function openModal(key){
+    const target = modals[key];
+    if(!target) return;
+    hideAllImmediate();
+    activeModal = target;
+    target.hidden = false;
+    requestAnimationFrame(() => target.classList.add('open'));
+  }
+
+  function closeModal(){
+    if(!activeModal) return;
+    const current = activeModal;
+    current.classList.remove('open');
+    setTimeout(() => {
+      if(activeModal !== current) current.hidden = true;
+    }, 160);
+    activeModal = null;
+  }
+
+  document.querySelectorAll('[data-open-step]').forEach(btn => {
+    btn.addEventListener('click', () => openModal(btn.getAttribute('data-open-step')));
+  });
+
+  document.getElementById('decline37').addEventListener('click', () => openModal('step27'));
+  document.getElementById('decline27').addEventListener('click', () => openModal('step2499'));
+
+  document.querySelectorAll('[data-close-modal]').forEach(btn => {
+    btn.addEventListener('click', closeModal);
+  });
+
+  Object.values(modals).forEach(m => {
+    m.addEventListener('click', e => { if(e.target === m) closeModal(); });
+  });
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && activeModal) closeModal();
+  });
+})();
+</script>
+</body></html>
