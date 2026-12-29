@@ -1,15 +1,15 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Doce Conta</title><meta name="claude:search" content="Calculadora de preço por custos e mão de obra para doces e outros produtos feitos à mão. A pessoa cadastra materiais, informa o tempo, vê o preço mínimo e o sugerido, salva produtos e prepara um orçamento para o WhatsApp. Funciona em celular e computador.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#FFF6EC;--ink:#3B2321;--card:#fff;--line:#dcc5b2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#271716;--ink:#fff0e2;--card:#382321;--line:#654641}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#271716;--ink:#fff0e2;--card:#382321;--line:#654641}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}*{box-sizing:border-box}
 main{max-width:560px;margin:auto;padding:16px 16px 100px}
-.marca{display:flex;align-items:center;gap:12px;margin:8px 0 16px}
-.marca img{width:64px;height:64px;object-fit:contain}
-.marca h1{margin:0}
+.marca{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:8px 0 20px;text-align:center}
+.marca img{width:76px;height:76px;object-fit:contain}
+.marca h1{margin:0;text-align:center}
 input,select,textarea,button,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%}
 label{display:block;margin:8px 0}.g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:end}
 .row{display:flex;gap:6px;margin:8px 0;align-items:center}.row>*{min-width:0}.row>span,.row>select,.row>.nome{flex:1}.row>input{width:86px}.row>button:not(.nome){width:auto}
@@ -132,6 +132,13 @@ addEventListener('click',e=>{
  else if(b.id==='exp'){$('#bk').value=JSON.stringify(S);$('#bk').select();aviso('Cópia gerada. Copie e guarde todo o texto.');return}
  else if(b.id==='imp'){
   try{const x=JSON.parse($('#bk').value);if(!validateState(x))throw new Error('invalid');S=prepareState(x);storageBlocked=false;aviso('Dados restaurados e salvos neste navegador.')}
+  catch(e){return aviso('Cópia inválida ou incompatível. Os dados atuais foram mantidos.')}
+ }
+ all();
+});
+$('#qtd').oninput=$('#ent').oninput=res;all();
+try{if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+</script></body></html>
   catch(e){return aviso('Cópia inválida ou incompatível. Os dados atuais foram mantidos.')}
  }
  all();
