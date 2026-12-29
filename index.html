@@ -1,0 +1,134 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doce Conta</title><meta name="claude:search" content="Calculadora de preço por custos e mão de obra para doces e outros produtos feitos à mão. A pessoa cadastra materiais, informa o tempo, vê o preço mínimo e o sugerido, salva produtos e prepara um orçamento para o WhatsApp. Funciona em celular e computador.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#FFF6EC;--ink:#3B2321;--card:#fff;--line:#dcc5b2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#271716;--ink:#fff0e2;--card:#382321;--line:#654641}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#271716;--ink:#fff0e2;--card:#382321;--line:#654641}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}*{box-sizing:border-box}
+main{max-width:560px;margin:auto;padding:16px 16px 100px}
+input,select,textarea,button,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%}
+label{display:block;margin:8px 0}.g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:end}
+.row{display:flex;gap:6px;margin:8px 0;align-items:center}.row>*{min-width:0}.row>span,.row>select,.row>.nome{flex:1}.row>input{width:86px}.row>button:not(.nome){width:auto}
+.card{background:var(--card);border-radius:14px;padding:16px;margin:16px 0}strong{display:block;font-size:2.4rem;color:#d63f68}
+.btn,.main{display:block;text-align:center;text-decoration:none;background:#B52D51;color:#fff;font-weight:700;margin:8px 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;background:var(--bg);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+</style></head><body><main>
+<h1>Doce Conta</h1><p id="av" role="status"></p>
+<section id="calc">
+<label>Produto<input data-c="nome"></label>
+<div class="g"><label>Rende (unidades)<input data-c="rend" inputmode="decimal"></label><label>Minutos de trabalho<input data-c="min" inputmode="decimal"></label><label>Perda (%)<input data-c="perda" inputmode="decimal"></label><label>Cobro hoje (un.)<input data-c="atual" inputmode="decimal"></label></div>
+<h2>Materiais usados</h2><p>Informe a quantidade na mesma unidade cadastrada para cada material.</p><div id="itens"></div><button id="add">Adicionar material</button>
+<div class="card" id="res"></div><button id="salvar" class="main">Salvar produto</button><button id="novo">Novo produto</button>
+<h2>Orçamento</h2><div class="g"><label>Quantidade<input id="qtd" inputmode="numeric" value="100"></label><label>Entrega (R$)<input id="ent" inputmode="decimal" value="10"></label></div>
+<p id="msg" class="card"></p><a id="zap" class="btn" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+<h2>Produtos salvos</h2><div id="salvos"></div></section>
+<section id="mats" hidden><h2>Materiais e embalagens</h2>
+<label>Nome<input id="mn"></label><div class="g"><label>Preço do pacote<input id="mp" inputmode="decimal"></label><label>Quanto vem<input id="mq" inputmode="decimal"></label></div>
+<label>Unidade<select id="mu"><option>g</option><option>ml</option><option>un</option><option>m</option></select></label><button id="gm" class="main">Salvar material</button><div id="lm"></div></section>
+<section id="neg" hidden><h2>Meu negócio</h2>
+<label>Quanto quero receber por mês (R$)<input data-n="sal" inputmode="decimal"></label><label>Horas de trabalho por mês<input data-n="h" inputmode="decimal"></label><label>Contas do negócio por mês (R$)<input data-n="contas" inputmode="decimal"></label><label>Lucro desejado sobre as vendas (%)<input data-n="lucro" inputmode="decimal"></label><label>Taxa da maquininha (%)<input data-n="taxa" inputmode="decimal"></label>
+<h2>Cópia de segurança</h2><p>Os dados ficam só neste aparelho. Gere a cópia, guarde o texto e cole aqui para restaurar.</p><textarea id="bk" rows="4" aria-label="Cópia de segurança"></textarea><button id="exp">Gerar cópia</button><button id="imp">Restaurar</button></section>
+</main><nav><button data-t="calc">Preço</button><button data-t="mats">Materiais</button><button data-t="neg">Meu negócio</button></nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),clone=o=>JSON.parse(JSON.stringify(o));
+const ex={neg:{sal:2000,h:100,contas:350,lucro:20,taxa:4},mats:[['Leite condensado',7.5,395,'g'],['Chocolate em pó',18,200,'g'],['Manteiga',11,200,'g'],['Granulado',14,500,'g'],['Forminha',5,100,'un']].map((a,i)=>({id:i+1,n:a[0],p:a[1],q:a[2],u:a[3]})),cur:{nome:'Brigadeiro (exemplo)',rend:25,min:60,perda:0,atual:1.5,itens:[[1,395],[2,30],[3,15],[4,100],[5,25]]},prods:[]};
+const allowedUnits=['g','ml','un','m'];
+const normalized=v=>{let x=String(v??'').trim().replace(/\s/g,'');if(x.includes(',')||/^[1-9]\d{0,2}(\.\d{3})+$/.test(x))x=x.replace(/\./g,'').replace(',','.');return x};
+const num=v=>{const n=Number(normalized(v));return Number.isFinite(n)&&n>=0?n:0};
+const validNum=v=>{const x=normalized(v);return x!==''&&/^\d+(\.\d+)?$/.test(x)&&Number.isFinite(Number(x))};
+const brl=v=>(Number.isFinite(v)?v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const aviso=t=>{$('#av').textContent=t;scrollTo(0,0)};
+let S,edit=null,storageBlocked=false;
+function validProduct(p,mats){
+ return !!p&&typeof p==='object'&&typeof p.nome==='string'&&validNum(p.rend)&&validNum(p.min)&&validNum(p.perda)&&num(p.perda)<=100&&validNum(p.atual)&&Array.isArray(p.itens)&&p.itens.every(i=>Array.isArray(i)&&i.length===2&&mats.some(m=>m.id===Number(i[0]))&&validNum(i[1]));
+}
+function validateState(x){
+ if(!x||typeof x!=='object'||!x.neg||!Array.isArray(x.mats)||!x.cur||!Array.isArray(x.prods))return false;
+ const n=x.neg;
+ if(!['sal','h','contas','lucro','taxa'].every(k=>validNum(n[k])))return false;
+ if(num(n.lucro)>=100||num(n.taxa)>=100||num(n.lucro)+num(n.taxa)>=100)return false;
+ const ids=new Set();
+ for(const m of x.mats){
+  if(!m||!Number.isSafeInteger(Number(m.id))||ids.has(Number(m.id))||typeof m.n!=='string'||!m.n.trim()||!validNum(m.p)||!validNum(m.q)||num(m.q)<=0||!allowedUnits.includes(m.u))return false;
+  ids.add(Number(m.id));
+ }
+ if(!validProduct(x.cur,x.mats)||!x.prods.every(p=>validProduct(p,x.mats)))return false;
+ return true;
+}
+function prepareState(x){
+ const y=clone(x);
+ y.mats.forEach(m=>m.id=Number(m.id));
+ y.prods.forEach((p,i)=>{if(!Number.isSafeInteger(Number(p.id))||Number(p.id)<=0)p.id=Date.now()+i;else p.id=Number(p.id)});
+ return y;
+}
+let raw=null,storageUnavailable=false;
+try{raw=localStorage.getItem('dc1')}catch(e){storageBlocked=true;storageUnavailable=true}
+if(raw){
+ try{const parsed=JSON.parse(raw);if(validateState(parsed))S=prepareState(parsed);else{S=clone(ex);storageBlocked=true}}
+ catch(e){S=clone(ex);storageBlocked=true}
+}else S=clone(ex);
+if(storageBlocked)$('#av').textContent=storageUnavailable?'O navegador bloqueou o armazenamento local. Gere e guarde cópias de segurança regularmente.':'Os dados salvos neste navegador parecem estar danificados ou incompletos. Não vamos sobrescrevê-los automaticamente. Tente restaurar uma cópia de segurança válida.';
+function calc(c=S.cur){
+ const n=S.neg,missing=c.itens.some(([id])=>!S.mats.some(m=>m.id===Number(id)));
+ const ing=c.itens.reduce((t,[id,q])=>{const m=S.mats.find(x=>x.id===Number(id));return t+(m&&num(m.q)>0?num(q)*num(m.p)/num(m.q):0)},0);
+ const h=num(c.min)/60,hm=num(n.h),trab=hm?h*num(n.sal)/hm:0,fix=hm?h*num(n.contas)/hm:0,un=num(c.rend)*(1-num(c.perda)/100),tx=num(n.taxa)/100,profit=num(n.lucro)/100;
+ const up=d=>un>0&&d>0?Math.ceil((ing+trab+fix)/d/un*20-1e-7)/20:0;
+ return{ing,trab,fix,missing,invalidRate:tx+profit>=1,min:up(1-tx),sug:up(1-tx-profit)};
+}
+const status=(c,r)=>{const a=num(c.atual);return!a||!r.sug?'':a<r.min?'Preço atual abaixo do mínimo':a<r.sug?'Paga os custos, mas fica abaixo do lucro desejado':'Preço atual cobre o preço sugerido'};
+function res(){
+ const r=calc(),q=num($('#qtd').value),e=num($('#ent').value),t=q*r.sug+e;
+ if(r.missing)$('#res').innerHTML='Há material vinculado que não foi encontrado. Revise os materiais usados antes de confiar no preço.';
+ else if(r.invalidRate)$('#res').innerHTML='A soma do lucro desejado com a taxa da maquininha precisa ser menor que 100%.';
+ else if(!num(S.cur.rend)||num(S.cur.perda)>=100)$('#res').innerHTML='Informe um rendimento maior que zero e uma perda menor que 100%.';
+ else $('#res').innerHTML=r.sug?`Preço sugerido por unidade<strong>${brl(r.sug)}</strong>Mínimo: ${brl(r.min)}<br>Materiais: ${brl(r.ing)}<br>Trabalho: ${brl(r.trab)}<br>Contas: ${brl(r.fix)}<p>${status(S.cur,r)}</p>`:'Preencha os dados do produto e do negócio para calcular.';
+ const m=r.sug&&!r.missing&&!r.invalidRate&&q?`Oi! ${q} unidades de ${S.cur.nome||'produto'} ficam em ${brl(t)}${e?', já com a entrega':''}. O sinal para reservar é de ${brl(t/2)}.`:'';
+ $('#msg').textContent=m;$('#zap').href=m?'https://wa.me/?text='+encodeURIComponent(m):'#';
+ $('#salvos').innerHTML=S.prods.map((p,i)=>{const x=calc(p);return`<div class="row"><button class="nome" data-o="${i}">${esc(p.nome)}: ${brl(x.sug)}<br><small>${x.missing?'Material não encontrado':status(p,x)}</small></button><button data-dp="${i}" aria-label="Excluir ${esc(p.nome)}">×</button></div>`}).join('')||'<p>Nenhum ainda.</p>';
+ if(!storageBlocked){try{localStorage.setItem('dc1',JSON.stringify(S))}catch(e){aviso('O navegador não conseguiu salvar os dados. Gere uma cópia de segurança agora.')}}
+}
+function all(){
+ $$('[data-c]').forEach(e=>e.value=S.cur[e.dataset.c]??'');
+ $$('[data-n]').forEach(e=>e.value=S.neg[e.dataset.n]??'');
+ $('#itens').innerHTML=S.cur.itens.map(([id,q],i)=>`<div class="row"><select data-i="${i}" aria-label="Material">${S.mats.map(m=>`<option value="${m.id}"${m.id==id?' selected':''}>${esc(m.n)} (${esc(m.u)})</option>`).join('')}</select><input data-q="${i}" value="${esc(q)}" inputmode="decimal" aria-label="Quantidade usada na unidade cadastrada"><button data-x="${i}" aria-label="Remover material">×</button></div>`).join('');
+ $('#lm').innerHTML=S.mats.map(m=>`<div class="row"><span>${esc(m.n)}<br><small>${brl(num(m.p))} por ${esc(m.q)} ${esc(m.u)}</small></span><button data-em="${m.id}">Editar</button><button data-dm="${m.id}" aria-label="Excluir ${esc(m.n)}">×</button></div>`).join('');
+ res();
+}
+addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.c)S.cur[d.c]=t.value;if(d.n)S.neg[d.n]=t.value;if(d.i!==undefined)S.cur.itens[Number(d.i)][0]=Number(t.value);if(d.q!==undefined)S.cur.itens[Number(d.q)][1]=t.value;res()});
+addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;$('#av').textContent='';
+ if(d.t){$$('section').forEach(s=>s.hidden=s.id!=d.t);scrollTo(0,0);return}
+ if((d.dp!==undefined||d.dm!==undefined)&&!d.ok){d.ok=1;b.textContent='Excluir?';return}
+ if(b.id==='add'){if(!S.mats.length)return aviso('Cadastre um material primeiro.');S.cur.itens.push([S.mats[0].id,''])}
+ else if(d.x!==undefined)S.cur.itens.splice(Number(d.x),1);
+ else if(b.id==='salvar'){
+  if(!S.cur.nome.trim())return aviso('Dê um nome ao produto.');
+  if(!num(S.cur.rend)||num(S.cur.perda)>=100)return aviso('Informe um rendimento maior que zero e uma perda menor que 100%.');
+  if(S.cur.itens.some(([id,q])=>!S.mats.some(m=>m.id===Number(id))||!validNum(q)))return aviso('Confira os materiais e as quantidades usadas.');
+  if(S.cur.id){const i=S.prods.findIndex(p=>p.id===S.cur.id);if(i>=0)S.prods[i]=clone(S.cur);else S.prods.push(clone(S.cur))}
+  else{S.cur.id=Date.now();S.prods.push(clone(S.cur))}
+  aviso('Produto salvo.');
+ }
+ else if(b.id==='novo'){S.cur={nome:'',rend:'',min:'',perda:0,atual:'',itens:[]};scrollTo(0,0)}
+ else if(d.o!==undefined){S.cur=clone(S.prods[Number(d.o)]);scrollTo(0,0)}
+ else if(d.dp!==undefined)S.prods.splice(Number(d.dp),1);
+ else if(b.id==='gm'){
+  const m={id:edit||Date.now(),n:$('#mn').value.trim(),p:$('#mp').value,q:$('#mq').value,u:$('#mu').value};
+  if(!m.n||!validNum(m.p)||!validNum(m.q)||num(m.q)<=0)return aviso('Informe o nome, o preço do pacote e uma quantidade maior que zero.');
+  const i=S.mats.findIndex(x=>x.id===m.id),old=i<0?null:S.mats[i];
+  if(old&&old.u!==m.u&&[S.cur,...S.prods].some(p=>p.itens.some(item=>Number(item[0])===Number(m.id))))return aviso('Este material já é usado em um produto. Para não alterar os cálculos antigos, não mude sua unidade.');
+  i<0?S.mats.push(m):S.mats[i]=m;edit=null;$('#mn').value=$('#mp').value=$('#mq').value='';
+ }
+ else if(d.em!==undefined){const m=S.mats.find(x=>x.id==d.em);if(!m)return aviso('Material não encontrado.');edit=m.id;$('#mn').value=m.n;$('#mp').value=m.p;$('#mq').value=m.q;$('#mu').value=m.u;scrollTo(0,0);return}
+ else if(d.dm!==undefined){if([S.cur,...S.prods].some(p=>p.itens.some(i=>Number(i[0])===Number(d.dm))))return aviso('Esse material está em uso em um produto.');S.mats=S.mats.filter(x=>x.id!=d.dm)}
+ else if(b.id==='exp'){$('#bk').value=JSON.stringify(S);$('#bk').select();aviso('Cópia gerada. Copie e guarde todo o texto.');return}
+ else if(b.id==='imp'){
+  try{const x=JSON.parse($('#bk').value);if(!validateState(x))throw new Error('invalid');S=prepareState(x);storageBlocked=false;aviso('Dados restaurados e salvos neste navegador.')}
+  catch(e){return aviso('Cópia inválida ou incompatível. Os dados atuais foram mantidos.')}
+ }
+ all();
+});
+$('#qtd').oninput=$('#ent').oninput=res;all();
+try{if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+</script></body></html>
