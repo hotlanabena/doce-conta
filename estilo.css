@@ -1,0 +1,39 @@
+body{background:linear-gradient(#B52D51,#B52D51) top/100% 200px no-repeat,var(--bg)}
+main{max-width:600px}
+.marca{color:#fff;margin:12px 0 24px}
+.marca img{width:88px;height:88px;background:#fff;border-radius:24px;padding:8px;box-shadow:0 8px 20px #0003}
+.marca h1{font-size:2rem;letter-spacing:-.5px}
+#av:not(:empty){background:#F2B441;color:#3B2321;padding:10px 14px;border-radius:10px;font-weight:700}
+.authbox .card,#app>section{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 12px 32px #3b232124}
+#accountline{color:#fff;text-align:center}
+h2{font-size:1.2rem;margin:28px 0 8px;padding-left:12px;border-left:5px solid #F2B441;line-height:1.2}
+.authbox h2,#app>section>h2:first-child{margin-top:0}
+input,select,textarea,button{background:var(--bg);border-width:1.5px;border-radius:12px}
+input:focus,select:focus,textarea:focus{border-color:#B52D51;outline:3px solid #B52D5133}
+button:focus-visible,.btn:focus-visible{outline:3px solid #F2B441;outline-offset:2px}
+label{font-weight:600;font-size:.92rem}
+label input,label select{margin-top:4px;font-weight:400}
+button{transition:filter .15s}
+button:hover,.btn:hover{filter:brightness(.94)}
+.btn,.main{background:#B52D51;color:#fff;border:0;padding:14px;box-shadow:0 4px 0 #7d1b35}
+#zap{background:#1f7a4d;box-shadow:0 4px 0 #12502f}
+#add{border-style:dashed}
+#res{background:#3B2321;color:#FFF0E2;border-top:6px solid #F2B441;border-radius:18px;padding:22px;text-align:center}
+#res strong{color:#F2B441;font-size:3.2rem;line-height:1.2}
+#msg{background:var(--bg);border:1.5px dashed var(--line)}
+#msg:empty{display:none}
+.row{padding:4px 0;border-bottom:1px dotted var(--line)}
+nav{left:50%;right:auto;transform:translateX(-50%);width:100%;max-width:600px;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -6px 20px #0001}
+nav button{border:0;background:transparent;font-weight:700}
+body:has(#calc:not([hidden])) [data-t=calc],
+body:has(#mats:not([hidden])) [data-t=mats],
+body:has(#neg:not([hidden])) [data-t=neg]{background:#B52D51;color:#fff}
+
+@media(min-width:900px){
+ body:has(#app:not([hidden])) main{max-width:1040px}
+ nav{bottom:14px;border-radius:18px}
+ #calc{display:grid;grid-template-columns:1.2fr 1fr;column-gap:32px;align-content:start}
+ #calc>*{grid-column:1;min-width:0}
+ #calc>#res{grid-column:2;grid-row:1/span 8;align-self:start;position:sticky;top:16px;margin:0}
+ #calc>#res~h2,#calc>#res~.g,#calc>#msg,#calc>#zap,#calc>#salvos{grid-column:1/-1}
+}
